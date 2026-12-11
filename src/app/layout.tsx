@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AnalyticsProvider } from "@/components/AnalyticsProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export default function RootLayout({
     <html lang="zh-CN">
       <body className="min-h-screen overflow-x-clip bg-background text-foreground antialiased">
         {children}
+        <AnalyticsProvider />
       </body>
     </html>
   );

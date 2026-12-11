@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { BellRing, Check, RotateCcw, Sparkles, X } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import {
   CURRENCY_META,
   type CurrencyCode,
@@ -83,12 +84,16 @@ export function TrialRadarSimulator({ lang }: { lang: Lang }) {
   const savedYearly = Math.max(0, baselineSummary.yearlyBase - summary.yearlyBase);
 
   const toggleItem = (id: string) => {
+    trackEvent("simulator_interacted", { action: "toggle_sub", item_id: id, currency: baseCurrency });
     setItems((prev) =>
       prev.map((item) => (item.id === id ? { ...item, active: !item.active } : item))
     );
   };
 
-  const resetAll = () => setItems(INITIAL_SUBS);
+  const resetAll = () => {
+    trackEvent("simulator_interacted", { action: "reset", currency: baseCurrency });
+    setItems(INITIAL_SUBS);
+  };
 
   return (
     <div className="relative overflow-hidden rounded-[28px] border border-slate-200/80 bg-[#0a1224] text-white shadow-[0_30px_80px_-24px_rgba(29,78,216,0.34)] dark:border-white/12">
@@ -116,7 +121,10 @@ export function TrialRadarSimulator({ lang }: { lang: Lang }) {
               <button
                 key={cur}
                 type="button"
-                onClick={() => setBaseCurrency(cur)}
+                onClick={() => {
+                  setBaseCurrency(cur);
+                  trackEvent("simulator_interacted", { action: "switch_currency", currency: cur });
+                }}
                 className={`relative rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold transition-colors ${
                   baseCurrency === cur
                     ? "bg-indigo-500 text-white"

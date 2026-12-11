@@ -18,6 +18,7 @@ import {
 import { MotionConfig } from "motion/react";
 import { AppleSubScrollShowcase } from "@/components/AppleSubScrollShowcase";
 import { TrialRadarSimulator } from "@/components/TrialRadarSimulator";
+import { trackEvent } from "@/lib/analytics";
 import {
   Accordion,
   AccordionContent,
@@ -240,7 +241,11 @@ export function SubPulseLanding() {
                 variant="outline"
                 size="icon-sm"
                 className="rounded-full"
-                onClick={() => setIsDark((d) => !d)}
+                onClick={() => {
+                  const next = !isDark;
+                  setIsDark(next);
+                  trackEvent("theme_toggled", { theme: next ? "dark" : "light" });
+                }}
                 aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
               >
                 {isDark ? <Sun /> : <Moon />}
@@ -250,7 +255,11 @@ export function SubPulseLanding() {
                 variant="outline"
                 size="sm"
                 className="rounded-full font-mono text-xs"
-                onClick={() => setLang(lang === "zh" ? "en" : "zh")}
+                onClick={() => {
+                  const nextLang = lang === "zh" ? "en" : "zh";
+                  setLang(nextLang);
+                  trackEvent("lang_switched", { lang: nextLang });
+                }}
                 aria-label="Switch language"
               >
                 {lang === "zh" ? "EN" : "中文"}
@@ -258,6 +267,7 @@ export function SubPulseLanding() {
               <Button
                 size="sm"
                 className="rounded-full font-semibold"
+                onClick={() => trackEvent("cta_clicked", { target: "app_store", placement: "nav", lang })}
                 render={<a href={APP_STORE_URL} target="_blank" rel="noreferrer" />}
               >
                 {t.navDownload}
@@ -291,6 +301,7 @@ export function SubPulseLanding() {
                 <Button
                   size="lg"
                   className="h-11 rounded-full px-6 text-sm font-bold shadow-md shadow-indigo-500/20"
+                  onClick={() => trackEvent("cta_clicked", { target: "app_store", placement: "hero", lang })}
                   render={<a href={APP_STORE_URL} target="_blank" rel="noreferrer" />}
                 >
                   <Download data-icon="inline-start" />
@@ -376,6 +387,7 @@ export function SubPulseLanding() {
                     variant="outline"
                     size="lg"
                     className="h-10 w-full rounded-full font-semibold"
+                    onClick={() => trackEvent("cta_clicked", { target: "app_store", placement: "pricing_free", lang })}
                     render={<a href={APP_STORE_URL} target="_blank" rel="noreferrer" />}
                   >
                     {t.freeCta}
@@ -452,6 +464,7 @@ export function SubPulseLanding() {
                   <Button
                     size="lg"
                     className="h-10 w-full rounded-full font-bold"
+                    onClick={() => trackEvent("cta_clicked", { target: "app_store", placement: "pricing_yearly", lang })}
                     render={<a href={APP_STORE_URL} target="_blank" rel="noreferrer" />}
                   >
                     {t.proCta}
