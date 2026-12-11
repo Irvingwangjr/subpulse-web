@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { BellRing, Check, RotateCcw, Sparkles, X } from "lucide-react";
 import {
@@ -60,11 +60,15 @@ const INITIAL_SUBS: SubscriptionItem[] = [
   },
 ];
 
-const CURRENCIES: CurrencyCode[] = ["CNY", "USD", "EUR", "JPY", "GBP"];
+const CURRENCIES: CurrencyCode[] = ["USD", "CNY", "EUR", "JPY", "GBP"];
 
 export function TrialRadarSimulator({ lang }: { lang: Lang }) {
-  const [baseCurrency, setBaseCurrency] = useState<CurrencyCode>("CNY");
+  const [baseCurrency, setBaseCurrency] = useState<CurrencyCode>(lang === "en" ? "USD" : "CNY");
   const [items, setItems] = useState<SubscriptionItem[]>(INITIAL_SUBS);
+
+  useEffect(() => {
+    setBaseCurrency(lang === "en" ? "USD" : "CNY");
+  }, [lang]);
 
   const summary = useMemo(
     () => computePortfolioSummary(items, baseCurrency),

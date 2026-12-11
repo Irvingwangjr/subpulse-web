@@ -497,12 +497,20 @@ export function AppleSubScrollShowcase({ lang }: { lang: Lang }) {
                         {idx === 1 && (
                           <div className="mt-5 grid grid-cols-2 gap-2 font-mono text-xs">
                             <div className="rounded-lg border border-indigo-500/20 bg-indigo-500/8 px-3 py-2">
-                              <div className="text-[10px] opacity-65">USD → CNY</div>
-                              <div className="font-bold">$20 → ¥144.8</div>
+                              <div className="text-[10px] opacity-65">
+                                {lang === "zh" ? "USD → CNY" : "EUR → USD"}
+                              </div>
+                              <div className="font-bold">
+                                {lang === "zh" ? "$20 → ¥144.8" : "€9.99 → $10.86"}
+                              </div>
                             </div>
                             <div className="rounded-lg border border-indigo-500/20 bg-indigo-500/8 px-3 py-2">
-                              <div className="text-[10px] opacity-65">JPY → CNY</div>
-                              <div className="font-bold">¥1,590 → ¥75.7</div>
+                              <div className="text-[10px] opacity-65">
+                                {lang === "zh" ? "JPY → CNY" : "JPY → USD"}
+                              </div>
+                              <div className="font-bold">
+                                {lang === "zh" ? "¥1,590 → ¥75.7" : "¥1,590 → $10.46"}
+                              </div>
                             </div>
                           </div>
                         )}
