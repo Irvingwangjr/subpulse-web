@@ -504,7 +504,27 @@ export function SubPulseLanding() {
         <footer className="relative z-10 border-t border-border py-8">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 text-xs text-muted-foreground sm:px-8">
             <span>{t.footerCopy}</span>
-            <div className="flex items-center gap-5">
+            <div className="flex flex-wrap items-center gap-5">
+              <a
+                href="/guides/stop-forgotten-free-trials-ios"
+                className="hover:text-foreground"
+              >
+                {lang === "zh" ? "防忘退订指南" : "Trial Guide"}
+              </a>
+              <a
+                href="/compare/no-bank-linking-subscription-trackers"
+                className="hover:text-foreground"
+              >
+                {lang === "zh" ? "竞品隐私对比" : "Compare"}
+              </a>
+              <a
+                href="/llms.txt"
+                target="_blank"
+                rel="noreferrer"
+                className="font-mono hover:text-foreground"
+              >
+                llms.txt
+              </a>
               <a
                 href="/api/health"
                 target="_blank"

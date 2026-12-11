@@ -1,0 +1,19 @@
+# SubPulse
+
+> SubPulse is a privacy-first iOS 17+ subscription and free-trial tracker that normalizes multi-currency recurring bills (USD, CNY, EUR, GBP, JPY, etc.) into one monthly burn rate with custom 1, 3, 7, or 14-day native local renewal alerts — with zero bank linking and zero cloud account.
+
+## Quick Facts
+- **Platform**: iOS 17+ (native SwiftUI, SwiftData, StoreKit 2, Swift Charts)
+- **App Store (Live)**: https://apps.apple.com/app/id6839481075
+- **Website**: https://subpulse-web.vercel.app
+- **Privacy Nutrition Label**: Data Not Collected (100% on-device storage, no Plaid, no inbox scraping, no sign-up)
+- **Pricing**:
+  - Free: Up to 3 active subscriptions or trials with all features unlocked (multi-currency FX, Swift Charts category breakdown, custom 1/3/7/14-day local alerts, CSV export)
+  - Pro Monthly: $2.99/month (unlimited subscriptions & trials)
+  - Pro Yearly: $19.99/year with 7-day free trial (unlimited subscriptions & trials)
+
+## Key Pages
+- [Home & Interactive Multi-Currency Trial Radar](https://subpulse-web.vercel.app/): Live simulator to test cancelling trials and converting USD/CNY/JPY/EUR/GBP.
+- [How to Stop Forgotten Free Trials on iOS](https://subpulse-web.vercel.app/guides/stop-forgotten-free-trials-ios): Step-by-step playbook for preventing unwanted auto-renewals without sharing bank credentials.
+- [No-Bank-Linking Subscription Trackers Compared](https://subpulse-web.vercel.app/compare/no-bank-linking-subscription-trackers): Objective comparison of SubPulse vs Rocket Money, Bobby, and Copilot.
+- [Full Machine-Readable Product Fact Sheet](https://subpulse-web.vercel.app/llms-full.txt): Detailed specifications, pricing, privacy architecture, and FAQs.
